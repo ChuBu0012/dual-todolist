@@ -303,6 +303,8 @@ export function TodoCard({ card, onClick, isSharedDate, searchQuery }: Props) {
                   onKeyDown={async (e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
+                      e.stopPropagation();
+                      e.nativeEvent.stopPropagation();
                       ignoreBlurRef.current = true;
                       
                       const currentText = e.currentTarget.value.trim();
@@ -332,6 +334,8 @@ export function TodoCard({ card, onClick, isSharedDate, searchQuery }: Props) {
                         setTimeout(() => { ignoreBlurRef.current = false; }, 100);
                       }
                     } else if (e.key === 'Escape') {
+                      e.stopPropagation();
+                      e.nativeEvent.stopPropagation();
                       setEditingItemId(null);
                     }
                   }}

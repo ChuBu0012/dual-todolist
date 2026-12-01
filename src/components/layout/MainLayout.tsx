@@ -5,6 +5,7 @@ import { TodoList } from '../todo/TodoList';
 import { AssigneeBadge } from "../todo/AssigneeBadge";
 
 import { SyncStatusIcon } from '../todo/SyncStatusIcon';
+import { DualTodoLogo } from './DualTodoLogo';
 import { Sun, Moon } from 'lucide-react';
 
 interface MainLayoutProps {
@@ -94,8 +95,8 @@ export function MainLayout({ onLogoClick, onLogoLongPress, children }: MainLayou
       <header className="border-b-[3px] border-[var(--border-color)] py-3 px-4 flex items-center justify-between sticky top-0 bg-[var(--card-bg)] z-45">
         <div className="flex items-center gap-2.5">
           <h1
-            style={{ fontFamily: '"Archivo Black", sans-serif', fontSize: '1.25rem', margin: 0, letterSpacing: '-0.01em' }}
-            className={`flex items-center gap-2 cursor-pointer select-none active:scale-95 transition-transform`}
+            style={{ margin: 0 }}
+            className="flex items-center gap-2 cursor-pointer select-none active:scale-95 transition-transform"
             onPointerDown={startLogoLongPress}
             onPointerMove={handleLogoPointerMove}
             onPointerUp={handleLogoPointerUp}
@@ -103,7 +104,7 @@ export function MainLayout({ onLogoClick, onLogoLongPress, children }: MainLayou
             onClick={handleLogoClick}
             title="Click: Activity Log | Hold 500ms: Analytics Dashboard"
           >
-            DUAL TODO
+            <DualTodoLogo size="sm" />
           </h1>
           <SyncStatusIcon state={syncState} />
         </div>

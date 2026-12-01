@@ -177,4 +177,32 @@ describe('TodoList Tags & Archive Filtering', () => {
 
     expect(getByText('Old sprint #work')).toBeInTheDocument();
   });
+
+  it('should not open today modal when pressing Enter during inline todo edit on a card', async () => {
+    const updateCardMock = vi.fn().mockResolvedValue(undefined);
+    vi.mocked(useTodoStore).mockImplementation((selector: any) => {
+      const fnStr = selector.toString();
+      if (fnStr.includes('cards')) return mockCards;
+      if (fnStr.includes('isLoading')) return false;
+      if (fnStr.includes('error')) return null;
+      if (fnStr.includes('initialize')) return vi.fn();
+      if (fnStr.includes('reorderCards')) return vi.fn();
+      if (fnStr.includes('pendingNotifications')) return [];
+      if (fnStr.includes('updateCard')) return updateCardMock;
+      return undefined;
+    });
+
+    const { getByText, getByDisplayValue } = render(<TodoList />);
+
+    // Click inline checklist item text to enter inline edit mode
+    fireEvent.click(getByText('Build feature'));
+    const inlineInput = getByDisplayValue('Build feature');
+    expect(inlineInput).toBeInTheDocument();
+
+    // Press Enter on the inline input
+    fireEvent.keyDown(inlineInput, { key: 'Enter', code: 'Enter' });
+
+    // Today modal (.backdrop-blur-sm) must NOT open
+    expect(document.querySelector('.backdrop-blur-sm')).toBeNull();
+  });
 });

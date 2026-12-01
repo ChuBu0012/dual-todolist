@@ -112,7 +112,13 @@ export function TodoList() {
       }
       
       // Check for Enter key to quick-add task for today
-      if (e.key === 'Enter' && !e.isComposing && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      const targetEl = e.target instanceof HTMLElement ? e.target : null;
+      const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const isEditableTarget =
+        (targetEl && (targetEl.tagName === 'INPUT' || targetEl.tagName === 'TEXTAREA' || targetEl.tagName === 'SELECT' || targetEl.isContentEditable)) ||
+        (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT' || activeEl.isContentEditable));
+
+      if (e.key === 'Enter' && !e.defaultPrevented && !e.isComposing && !e.metaKey && !e.ctrlKey && !e.altKey && !isEditableTarget) {
         // Prevent default only if we are actually handling it
         // Check if there is already a modal open
         if (document.querySelector('.backdrop-blur-sm')) return;

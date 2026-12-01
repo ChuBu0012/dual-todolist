@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '../../store/authStore';
+import { DualTodoLogo } from '../layout/DualTodoLogo';
 
 export function LoginScreen() {
   const [pin, setPin] = useState('');
@@ -25,8 +26,8 @@ export function LoginScreen() {
       <div className="w-full max-w-[360px]">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="font-archivo-black text-[2.5rem] leading-none m-0 mb-2">
-            DUAL TODO
+          <h1 className="m-0 mb-3">
+            <DualTodoLogo size="lg" />
           </h1>
           <div className="border-t-[3px] border-[#000] pt-2">
             <p className="font-work-sans text-[0.875rem] m-0 text-[#555] tracking-[0.05em] uppercase">
